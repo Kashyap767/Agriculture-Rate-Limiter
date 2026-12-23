@@ -1,0 +1,27 @@
+﻿# Distributed Rate Limiter — Agriculture (FPO)
+
+A distributed **Token-Bucket Rate Limiter** built with **FastAPI**, **Redis (Atomic Lua Scripts)**, and an **SQLite Audit Trail** for a Farmer-Producer Organisation (FPO).
+
+## Key Deliverables
+1. **Design & Trade-Offs:** See [DESIGN.md](./DESIGN.md) for the architecture diagram and algorithm trade-offs.
+2. **Core Implementation (pp/):**
+   - Multi-layer Token Bucket (per-IP, per-User, per-Route) with Redis Lua atomicity and in-memory fallback.
+   - Strict /api/v1/login brute-force protection.
+   - Environment-configurable limits via .env.
+   - **Auditable State Changes:** Every token consumption, rejection, and admin rule change records ctor (who), UTC timestamp (when), previous_value, and 
+ew_value.
+3. **Load Test & Benchmark Results:** See [LOAD_TEST_RESULTS.md](./LOAD_TEST_RESULTS.md).
+
+## How to Run
+\\\ash
+pip install -r requirements.txt
+python -m tests.load_test
+python -m uvicorn app.main:app --reload
+\\\
+"@ | Out-File -Encoding utf8 README.md
+
+@"
+venv/
+__pycache__/
+*.pyc
+*.db
